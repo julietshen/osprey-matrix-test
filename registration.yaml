@@ -1,0 +1,11 @@
+id: "osprey-appservice"
+url: "http://osprey-connector:8080"
+as_token: "<AS_TOKEN_VALUE>"
+hs_token: "<HS_TOKEN_VALUE>"
+sender_localpart: "_osprey"
+namespaces:
+  users:
+    - exclusive: false
+      regex: "@_osprey_.*"
+  aliases: []
+  rooms: []

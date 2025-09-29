@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  connector:
+    build: .
+    container_name: osprey-matrix-connector
+    env_file: .env
+    environment:
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+    networks:
+      - osprey-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: osprey-redis
+    restart: unless-stopped
+    networks:
+      - osprey-net
+
+networks:
+  osprey-net:
+    driver: bridge
